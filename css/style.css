@@ -1,0 +1,122 @@
+/* ===== Variáveis ===== */
+:root {
+  --cor-primaria: #2563eb;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-fundo: #f8fafc;
+  --cor-texto: #1e293b;
+  --cor-barra: #0f172a;
+  --cor-barra-texto: #f1f5f9;
+  --largura-max: 1100px;
+  --espaco: 1rem;
+  --raio: 6px;
+
+  /* >>> ALINHAMENTO DOS BOTÕES DO HEADER: troque aqui <<<
+     flex-end   = direita
+     center     = centro
+     flex-start = esquerda (botões logo ao lado do logo) */
+  --nav-alinhamento: flex-end;
+}
+
+/* ===== Reset básico ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+/* ===== Conteúdo ===== */
+main {
+  flex: 1; /* empurra o footer para o fim da página */
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: calc(var(--espaco) * 2) var(--espaco);
+}
+
+main h1 {
+  margin-bottom: var(--espaco);
+}
+
+/* ===== Header ===== */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--espaco) * 2);
+  padding: var(--espaco) calc(var(--espaco) * 3); /* 3rem nas laterais: botões não grudam na borda */
+  background: var(--cor-barra);
+  color: var(--cor-barra-texto);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-barra-texto);
+  text-decoration: none;
+}
+
+.nav {
+  flex: 1; /* ocupa o espaço que sobra ao lado do logo */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: var(--nav-alinhamento); /* definido no :root, lá em cima */
+  gap: calc(var(--espaco) * .75); /* espaço entre os botões */
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  padding: var(--espaco) calc(var(--espaco) * 2);
+  text-align: center;
+  background: var(--cor-barra);
+  color: var(--cor-barra-texto);
+}
+
+/* ===== Botões ===== */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--raio);
+  background: var(--cor-primaria);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--cor-primaria-hover);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ===== Telas pequenas ===== */
+@media (max-width: 700px) {
+  .site-header {
+    flex-direction: column;
+    padding: var(--espaco);
+  }
+
+  .nav {
+    justify-content: center;
+    gap: calc(var(--espaco) / 2);
+  }
+}
